@@ -1,0 +1,109 @@
+/* style.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+
+/* Стилизация карточек и подсветки по ТЗ */
+#products-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.product-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Если товара нет на складе — приоритетное выделение голубым цветом */
+.out-of-stock {
+    background-color: #e0f7fa !important;
+}
+
+/* Если размер скидки превышает 17% — цвет фона #FFDEAD */
+.high-discount {
+    background-color: #FFDEAD !important;
+}
+
+/* Стилизация цен при наличии сниженной стоимости */
+.old-price {
+    text-decoration: line-through;
+    color: red;
+    font-size: 1.1em;
+    margin-right: 10px;
+}
+
+.current-price {
+    color: black;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Кастомные Message Boxes (Окна сообщений) */
+.msg-box-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.msg-box {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    width: 380px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.msg-header {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.msg-body {
+    font-size: 1em;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.msg-btn {
+    padding: 8px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}
+
+/* Цветовая дифференциация типов сообщений */
+.msg-error .msg-header { color: #dc3545; }
+.msg-error .msg-btn { background: #dc3545; }
+
+.msg-warning .msg-header { color: #ffc107; }
+.msg-warning .msg-btn { background: #ffc107; color: #000; }
+
+.msg-info .msg-header { color: #007bff; }
+.msg-info .msg-btn { background: #007bff; }
+.sell {
+    color: red;
+    font-weight: bold;
+    font-size: 1.1em;
+}
